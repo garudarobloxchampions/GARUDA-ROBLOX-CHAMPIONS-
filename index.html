@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARUDAROBLOXCHAMPIONS - Registration</title>
+    <style>
+        /* CSS: FORMAL & PROFESSIONAL THEME */
+        :root {
+            --gold: #d4af37;
+            --royal-blue: #002366;
+            --dark-bg: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.07);
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Times New Roman', serif;
+            background: linear-gradient(135deg, #050505 0%, #001a4d 100%);
+            color: var(--text);
+            display: flex; justify-content: center; min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%; max-width: 480px; padding: 25px; box-sizing: border-box;
+        }
+
+        /* Header Formal - Tulisan 2024 Dihapus */
+        header {
+            text-align: center; margin-bottom: 40px; border-bottom: 2px solid var(--gold);
+            padding-bottom: 20px;
+        }
+        .main-title {
+            font-size: 20px; letter-spacing: 3px; font-weight: bold; color: var(--gold);
+            text-transform: uppercase; margin: 0;
+        }
+
+        /* Progress Steps */
+        .steps-bar {
+            display: flex; justify-content: center; gap: 10px; margin-bottom: 25px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #444; }
+        .dot.active { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+        /* Card Container */
+        .card {
+            background: var(--glass); backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 30px; border-radius: 5px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: none; animation: slideUp 0.6s ease;
+        }
+        .card.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-size: 18px; text-transform: uppercase; border-left: 4px solid var(--gold); padding-left: 10px; margin-bottom: 25px; }
+
+        /* Inputs & Labels */
+        label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+        input {
+            width: 100%; padding: 12px; margin-bottom: 20px; background: rgba(0,0,0,0.5);
+            border: 1px solid #333; border-radius: 0; color: white; box-sizing: border-box; font-size: 15px;
+        }
+        input:focus { border-color: var(--gold); outline: none; }
+
+        /* Professional Button */
+        button {
+            width: 100%; padding: 15px; border: 1px solid var(--gold); background: transparent;
+            color: var(--gold); font-weight: bold; font-size: 14px; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px; transition: 0.4s;
+        }
+        button:hover { background: var(--gold); color: black; }
+        .btn-back { border: none; color: #888; margin-top: 15px; font-size: 11px; text-decoration: underline; background: none; width: auto; }
+
+        /* Lomba Selection Style */
+        .lomba-box {
+            padding: 15px; border: 1px solid #333; margin-bottom: 10px; cursor: pointer; transition: 0.3s;
+        }
+        .lomba-box.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); }
+        .lomba-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+        .lomba-box small { font-size: 11px; color: #888; font-family: sans-serif; }
+
+        /* Footer Admin */
+        .footer-admin { position: fixed; bottom: 10px; left: 0; width: 100%; text-align: center; font-size: 10px; color: #444; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <p class="main-title">PENDAFTARAN PESERTA</p>
+        <p class="main-title" style="font-size: 22px;">GARUDAROBLOXCHAMPIONS</p>
+    </header>
+
+    <div class="steps-bar">
+        <div id="d1" class="dot active"></div>
+        <div id="d2" class="dot"></div>
+        <div id="d3" class="dot"></div>
+    </div>
+
+    <div id="p1" class="card active">
+        <h2>Identitas Tim</h2>
+        <label>Nama Tim / Organisasi</label>
+        <input type="text" id="tName" placeholder="Masukkan Nama Resmi">
+        <label>Nama Pemilik (Owner)</label>
+        <input type="text" id="tOwner" placeholder="Nama Lengkap Penanggung Jawab">
+        <label>Nama Co-Owner</label>
+        <input type="text" id="tCo" placeholder="Nama Lengkap Wakil">
+        <button onclick="nav(2)">Berikutnya</button>
+    </div>
+
+    <div id="p2" class="card">
+        <h2>Kategori Kompetisi</h2>
+        <div id="lList"></div>
+        <button onclick="nav(3)">Verifikasi Data</button>
+        <center><button class="btn-back" onclick="nav(1)">KEMBALI KE IDENTITAS</button></center>
+    </div>
+
+    <div id="p3" class="card">
+        <h2>Ringkasan Pendaftaran</h2>
+        <div id="summaryInfo" style="line-height: 1.8; font-size: 14px; margin-bottom: 25px; border: 1px solid #444; padding: 15px;">
+            </div>
+        <button onclick="finish()">KIRIM PENDAFTARAN RESMI</button>
+        <center><button class="btn-back" onclick="nav(2)">UBAH KATEGORI</button></center>
+    </div>
+
+    <div id="pAdmin" class="card">
+        <h2>Panel Administrasi</h2>
+        <div id="auth">
+            <input type="password" id="pw" placeholder="Kode Akses Keamanan">
+            <button onclick="login()">Buka Akses</button>
+        </div>
+        <div id="aPanel" style="display:none;">
+            <label>Manajemen Lomba</label>
+            <input type="text" id="newLabel" placeholder="Nama Lomba Baru">
+            <button onclick="addL()">Tambahkan</button>
+            <h3 style="font-size:12px; margin-top:20px; color:var(--gold);">DAFTAR PENDAFTAR:</h3>
+            <div id="pendaftarList" style="font-size:11px; max-height:150px; overflow:auto;"></div>
+            <center><button class="btn-back" style="color:red" onclick="location.reload()">LOGOUT</button></center>
+        </div>
+        <center><button class="btn-back" onclick="nav(1)">KEMBALI KE UTAMA</button></center>
+    </div>
+
+    <div class="footer-admin" onclick="nav('admin')">SECURED SYSTEM | ACCESS CODE REQUIRED</div>
+</div>
+
+<script>
+    let categories = JSON.parse(localStorage.getItem('g_lomba')) || ["Roblox Bedwars", "Roblox Obby Master", "Roblox Blox Fruit"];
+    let users = JSON.parse(localStorage.getItem('g_pendaftar')) || [];
+    let chosen = "";
+
+    function nav(s) {
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+        
+        if(s === 'admin') {
+            document.getElementById('pAdmin').classList.add('active');
+        } else {
+            document.getElementById('p' + s).classList.add('active');
+            for(let i=1; i<=s; i++) document.getElementById('d'+i).classList.add('active');
+            if(s === 2) buildList();
+            if(s === 3) buildSum();
+        }
+    }
+
+    function buildList() {
+        const cont = document.getElementById('lList');
+        cont.innerHTML = "";
+        categories.forEach(c => {
+            const d = document.createElement('div');
+            d.className = `lomba-box ${chosen === c ? 'selected' : ''}`;
+            d.innerHTML = `<strong>${c}</strong><small>Official Tournament Category</small>`;
+            d.onclick = () => { chosen = c; buildList(); };
+            cont.appendChild(d);
+        });
+    }
+
+    function buildSum() {
+        const team = document.getElementById('tName').value || "-";
+        const owner = document.getElementById('tOwner').value || "-";
+        const co = document.getElementById('tCo').value || "-";
+        
+        document.getElementById('summaryInfo').innerHTML = `
+            TIM: ${team.toUpperCase()}<br>
+            OWNER: ${owner.toUpperCase()}<br>
+            CO-OWNER: ${co.toUpperCase()}<br>
+            KATEGORI: ${chosen || 'BELUM DIPILIH'}
+        `;
+    }
+
+    function finish() {
+        if(!chosen) return alert("Silakan pilih kategori kompetisi.");
+        users.push({
+            t: document.getElementById('tName').value,
+            o: document.getElementById('tOwner').value,
+            c: chosen
+        });
+        localStorage.setItem('g_pendaftar', JSON.stringify(users));
+        alert("Pendaftaran Berhasil Disimpan secara Resmi.");
+        location.reload();
+    }
+
+    function login() {
+        if(document.getElementById('pw').value === "123445") {
+            document.getElementById('auth').style.display = "none";
+            document.getElementById('aPanel').style.display = "block";
+            const list = document.getElementById('pendaftarList');
+            list.innerHTML = users.length > 0 ? 
+                users.map(u => `• ${u.t} (${u.o}) - ${u.c}<br>`).join('') : 
+                "Belum ada pendaftar.";
+        } else { alert("Akses Ditolak."); }
+    }
+
+    function addL() {
+        const val = document.getElementById('newLabel').value;
+        if(val) {
+            categories.push(val);
+            localStorage.setItem('g_lomba', JSON.stringify(categories));
+            alert("Kategori diperbarui.");
+            document.getElementById('newLabel').value = "";
+            buildList();
+        }
+    }
+</script>
+
+</body>
+</html>
